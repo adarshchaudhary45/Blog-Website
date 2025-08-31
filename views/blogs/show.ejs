@@ -1,0 +1,145 @@
+<% layout('layouts/boilerplate') %>
+<%- include('../partials/navbar') %>     
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-11">
+
+            <!-- Blog Card -->
+            <div class="card shadow-lg border-0 rounded-4 blog-show-card overflow-hidden position-relative">
+                <!-- Background Gradient Glow -->
+                <div class="position-absolute top-0 start-0 w-100 h-100 gradient-overlay"></div>
+
+                <div class="row g-0 position-relative">
+                    
+                    <!-- Blog Image Left -->
+                    <div class="col-lg-5 d-flex align-items-stretch">
+                        <div class="blog-img-wrapper">
+                            <img src="<%= foundProduct.img %>" class="img-fluid h-100 w-100 blog-img" alt="Blog Cover">
+                        </div>
+                    </div>
+
+                    <!-- Blog Content Right -->
+                    <div class="col-lg-7">
+                        <div class="card-body p-5">
+
+                            <!-- Title -->
+                            <h1 class="fw-bold text-dark mb-4 blog-title">
+                                <%= foundProduct.title %>
+                            </h1>
+
+                            <!-- Author & Date -->
+                            <p class="text-muted mb-3 small fst-italic">
+                                ✍️ <strong><%= foundProduct.author %></strong> 
+                                | 📅 <%= foundProduct.createdAt ? foundProduct.createdAt.toDateString() : "Recently" %>
+                            </p>
+
+                            <!-- Tags -->
+                            <% if(foundProduct.tags && foundProduct.tags.length > 0){ %>
+                                <div class="mb-4">
+                                    <% foundProduct.tags.forEach(tag => { %>
+                                        <span class="badge bg-light text-dark border me-2 blog-tag">#<%= tag %></span>
+                                    <% }) %>
+                                </div>
+                            <% } %>
+
+                            <!-- Description -->
+                            <% if(foundProduct.desc){ %>
+                                <p class="lead text-secondary mb-4">
+                                    <%= foundProduct.desc %>
+                                </p>
+                            <% } %>
+
+                            <!-- Full Blog Content -->
+                            <div class="blog-content mt-4">
+                                <p class="fs-6 text-dark lh-lg">
+                                    <%= foundProduct.content %>
+                                </p>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex gap-3 mt-5">
+                                <a href="/blogs" class="btn btn-outline-primary shadow-sm px-4 fw-semibold">
+                                    ⬅️ Back
+                                </a>
+                                <a href="/blogs/<%= foundProduct._id %>/edit" class="btn btn-warning shadow-sm px-4 fw-semibold">
+                                    ✏️ Edit
+                                </a>
+                                <form class="d-inline-block" action="/blogs/<%= foundProduct._id %>?_method=DELETE" method="POST">
+                                    <button class="btn btn-danger shadow-sm px-4 fw-semibold">
+                                        🗑 Delete
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Custom Styling -->
+<style>
+    body {
+        background: linear-gradient(120deg, #d9e4f5, #fefefe, #e6f0ff);
+        font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .blog-show-card {
+        backdrop-filter: blur(12px);
+        transition: all 0.5s ease-in-out;
+    }
+    .blog-show-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+    }
+    .gradient-overlay {
+        background: radial-gradient(circle at top left, rgba(13,110,253,0.15), transparent 60%),
+                    radial-gradient(circle at bottom right, rgba(255,193,7,0.15), transparent 60%);
+        z-index: 0;
+    }
+    .blog-img-wrapper {
+        overflow: hidden;
+        height: 100%;
+    }
+    .blog-img {
+        object-fit: cover;
+        height: 100%;
+        transition: transform 0.7s ease-in-out;
+    }
+    .blog-show-card:hover .blog-img {
+        transform: scale(1.12) rotate(1deg);
+    }
+    .blog-title {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .blog-tag {
+        font-size: 0.85rem;
+        padding: 6px 14px;
+        border-radius: 30px;
+        transition: all 0.3s ease-in-out;
+    }
+    .blog-tag:hover {
+        background: #0d6efd;
+        color: #fff;
+        cursor: pointer;
+        transform: scale(1.15);
+    }
+    .blog-content {
+        font-size: 1.1rem;
+        line-height: 1.9;
+    }
+    .btn {
+        border-radius: 30px;
+        transition: all 0.3s ease-in-out;
+    }
+    .btn:hover {
+        transform: translateY(-3px) scale(1.05);
+    }
+</style>

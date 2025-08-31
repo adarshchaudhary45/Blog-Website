@@ -1,0 +1,127 @@
+<style>
+    .edit-blog-card {
+        background: #ffffff;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+    .edit-blog-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .edit-blog-card h2 {
+        font-weight: 700;
+        color: #198754;
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        transition: 0.3s;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #198754;
+        box-shadow: 0 0 8px rgba(25,135,84,0.5);
+    }
+
+    .btn-custom {
+        border-radius: 10px;
+        padding: 10px 25px;
+        font-weight: 600;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+        transform: translateY(-2px);
+    }
+
+    .img-preview {
+        max-height: 200px;
+        border-radius: 12px;
+        border: 3px solid #f1f1f1;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="edit-blog-card">
+                <h2 class="text-center">✏️ Edit Blog</h2>
+                
+                <form action="/blogs/<%= foundProduct._id %>?_method=PATCH" method="POST" enctype="multipart/form-data">
+
+                    <!-- Blog Title -->
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Blog Title</label>
+                        <input type="text" class="form-control" id="title" name="title" value="<%= foundProduct.title %>" required>
+                    </div>
+
+                    <!-- Blog Content -->
+                    <div class="mb-3">
+                        <label for="content" class="form-label">Content</label>
+                        <textarea class="form-control" id="content" name="content" rows="6" required><%= foundProduct.content %></textarea>
+                    </div>
+
+                    <!-- Blog Image -->
+                    <div class="mb-3">
+                        <label for="img" class="form-label">Blog Image</label>
+                        <% if (foundProduct.img) { %>
+                            <div class="mb-3 text-center">
+                                <img src="<%= foundProduct.img %>" alt="Blog Image" class="img-preview">
+                            </div>
+                        <% } %>
+                        <input type="file" class="form-control" id="img" name="img">
+                    </div>
+
+                    <!-- Short Description -->
+                    <div class="mb-3">
+                        <label for="desc" class="form-label">Short Description</label>
+                        <textarea class="form-control" id="desc" name="desc" rows="3"><%= foundProduct.desc %></textarea>
+                    </div>
+
+                    <!-- Author -->
+                    <div class="mb-3">
+                        <label for="author" class="form-label">Author</label>
+                        <input type="text" class="form-control" id="author" name="author" value="<%= foundProduct.author %>">
+                    </div>
+
+                    <!-- Category -->
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <select class="form-select" id="category" name="category">
+                            <option value="Fitness" <%= foundProduct.category === 'Fitness' ? 'selected' : '' %>>Fitness</option>
+                            <option value="Nutrition" <%= foundProduct.category === 'Nutrition' ? 'selected' : '' %>>Nutrition</option>
+                            <option value="Wellness" <%= foundProduct.category === 'Wellness' ? 'selected' : '' %>>Wellness</option>
+                            <option value="Lifestyle" <%= foundProduct.category === 'Lifestyle' ? 'selected' : '' %>>Lifestyle</option>
+                        </select>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="mb-3">
+                        <label for="tags" class="form-label">Tags (comma separated)</label>
+                        <input type="text" class="form-control" id="tags" name="tags" 
+                               value="<%= foundProduct.tags ? foundProduct.tags.join(', ') : '' %>">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-success btn-custom me-2">✅ Update Blog</button>
+                        <a href="/blogs" class="btn btn-outline-secondary btn-custom">❌ Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
